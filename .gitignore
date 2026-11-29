@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Secrets / local config
+.env
+
+# Runtime data (vehicle photos are personal data - never commit them)
+storage/
+logs/
+outputs/annotated/*
+outputs/reports/*
+outputs/evaluation/*
+!outputs/**/.gitkeep
+pip_install.log
+
+# Datasets and training runs
+data/images/**/*
+data/labels/**/*
+!data/images/**/.gitkeep
+!data/labels/**/.gitkeep
+data/**/*.cache
+runs/
+
+# Model weights (large binaries)
+models/*.pt
+models/*.onnx
+*.pt
+
+# Local tooling
+.claude/

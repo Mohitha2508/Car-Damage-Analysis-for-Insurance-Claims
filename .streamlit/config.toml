@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#0B2545"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17202E"
+font = "sans serif"
+
+[server]
+# Only reachable from this computer. Change deliberately if you need LAN access.
+address = "localhost"
+maxUploadSize = 10
+headless = true
+fileWatcherType = "none"
+
+[browser]
+# Do not send usage statistics anywhere.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false

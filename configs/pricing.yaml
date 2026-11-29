@@ -1,0 +1,124 @@
+# ---------------------------------------------------------------------------
+# ILLUSTRATIVE repair pricing - DEMONSTRATION VALUES ONLY
+# ---------------------------------------------------------------------------
+# These figures are sample numbers chosen to make the demo realistic in scale.
+# They are NOT market rates, NOT insurer-approved and NOT a repair quotation.
+# Edit this file to match your own workshop / insurer rate card; no code
+# changes are needed. The app reloads it on each analysis.
+# ---------------------------------------------------------------------------
+
+version: "2026.1-illustrative"
+currency: INR
+currency_symbol: "₹"
+labour_rate_per_hour: 850          # workshop labour rate
+tax_rate: 0.18                     # GST-style tax applied to parts + labour
+tax_label: "GST (illustrative 18%)"
+
+# Paint/refinish cost per component when painting is required.
+paint_cost_default: 3500
+
+# Components the system can infer. For each component:
+#   repair:       material/consumable repair cost by severity
+#   replacement:  part replacement cost (null = not replaceable as one part)
+#   repair_hours / replace_hours: labour hours by severity / for replacement
+#   paint:        refinish cost (0 = no paint work for this component)
+components:
+  Front Bumper:
+    repair: {MINOR: 1500, MODERATE: 4000, SEVERE: 7000}
+    replacement: 14000
+    repair_hours: {MINOR: 1.5, MODERATE: 3.0, SEVERE: 5.0}
+    replace_hours: 2.5
+    paint: 4000
+  Rear Bumper:
+    repair: {MINOR: 1500, MODERATE: 4000, SEVERE: 7000}
+    replacement: 13000
+    repair_hours: {MINOR: 1.5, MODERATE: 3.0, SEVERE: 5.0}
+    replace_hours: 2.5
+    paint: 4000
+  Bonnet / Hood:
+    repair: {MINOR: 2000, MODERATE: 5500, SEVERE: 9000}
+    replacement: 22000
+    repair_hours: {MINOR: 2.0, MODERATE: 4.0, SEVERE: 6.0}
+    replace_hours: 2.0
+    paint: 6000
+  Boot Lid / Tailgate:
+    repair: {MINOR: 2000, MODERATE: 5000, SEVERE: 8500}
+    replacement: 20000
+    repair_hours: {MINOR: 2.0, MODERATE: 4.0, SEVERE: 6.0}
+    replace_hours: 2.0
+    paint: 5500
+  Door Panel:
+    repair: {MINOR: 1800, MODERATE: 5000, SEVERE: 9000}
+    replacement: 26000
+    repair_hours: {MINOR: 2.0, MODERATE: 4.0, SEVERE: 7.0}
+    replace_hours: 3.0
+    paint: 5000
+  Fender / Quarter Panel:
+    repair: {MINOR: 1600, MODERATE: 4500, SEVERE: 8000}
+    replacement: 12000
+    repair_hours: {MINOR: 1.5, MODERATE: 3.5, SEVERE: 6.0}
+    replace_hours: 3.0
+    paint: 4500
+  Side Sill / Lower Panel:
+    repair: {MINOR: 1500, MODERATE: 4000, SEVERE: 7500}
+    replacement: null
+    repair_hours: {MINOR: 1.5, MODERATE: 3.5, SEVERE: 6.0}
+    replace_hours: 0
+    paint: 3500
+  Roof Panel:
+    repair: {MINOR: 2500, MODERATE: 7000, SEVERE: 12000}
+    replacement: null
+    repair_hours: {MINOR: 2.5, MODERATE: 5.0, SEVERE: 9.0}
+    replace_hours: 0
+    paint: 7000
+  Headlight Assembly:
+    repair: {MINOR: 1200, MODERATE: 2500, SEVERE: 2500}
+    replacement: 11000
+    repair_hours: {MINOR: 0.5, MODERATE: 1.0, SEVERE: 1.0}
+    replace_hours: 1.0
+    paint: 0
+  Tail Light Assembly:
+    repair: {MINOR: 900, MODERATE: 1800, SEVERE: 1800}
+    replacement: 6500
+    repair_hours: {MINOR: 0.5, MODERATE: 1.0, SEVERE: 1.0}
+    replace_hours: 0.8
+    paint: 0
+  Windshield:
+    repair: {MINOR: 1500, MODERATE: 3000, SEVERE: 3000}
+    replacement: 16000
+    repair_hours: {MINOR: 0.5, MODERATE: 1.0, SEVERE: 1.0}
+    replace_hours: 2.0
+    paint: 0
+  Rear Windshield:
+    repair: {MINOR: 1500, MODERATE: 3000, SEVERE: 3000}
+    replacement: 12000
+    repair_hours: {MINOR: 0.5, MODERATE: 1.0, SEVERE: 1.0}
+    replace_hours: 2.0
+    paint: 0
+  Side Window Glass:
+    repair: {MINOR: 1000, MODERATE: 2000, SEVERE: 2000}
+    replacement: 5500
+    repair_hours: {MINOR: 0.5, MODERATE: 1.0, SEVERE: 1.0}
+    replace_hours: 1.2
+    paint: 0
+  Body Panel (unspecified):
+    repair: {MINOR: 1800, MODERATE: 4800, SEVERE: 8500}
+    replacement: null
+    repair_hours: {MINOR: 2.0, MODERATE: 4.0, SEVERE: 7.0}
+    replace_hours: 0
+    paint: 4500
+
+# Damage-type rules decide repair vs. replace and whether paint is required.
+#   replace_at: severities at which the component is REPLACED (if replaceable)
+#   paint: true -> refinish cost added for repairs
+#   repair_factor: multiplier on the component repair cost for this damage type
+damage_rules:
+  Scratch:          {replace_at: [], paint: true, repair_factor: 0.7}
+  Paint Damage:     {replace_at: [], paint: true, repair_factor: 0.6}
+  Dent:             {replace_at: [SEVERE], paint: true, repair_factor: 1.0}
+  Crack:            {replace_at: [SEVERE], paint: true, repair_factor: 1.1}
+  Bumper Damage:    {replace_at: [SEVERE], paint: true, repair_factor: 1.0}
+  Broken Headlight: {replace_at: [MODERATE, SEVERE], paint: false, repair_factor: 1.0}
+  Broken Glass:     {replace_at: [MODERATE, SEVERE], paint: false, repair_factor: 1.0}
+  Collision Damage: {replace_at: [SEVERE], paint: true, repair_factor: 1.3}
+default_damage_rule: {replace_at: [SEVERE], paint: true, repair_factor: 1.0}

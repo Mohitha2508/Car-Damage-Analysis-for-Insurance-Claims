@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# Preliminary damage-severity rules (rule-based, NOT learned)
+# ---------------------------------------------------------------------------
+# Severity is a PRELIMINARY AI-ASSISTED ESTIMATE that a human assessor must
+# verify. These rules use visual proxies only. Their assumptions:
+#
+#  A1. Some damage types are inherently costlier/safety-relevant than others
+#      (e.g. broken glass vs. a surface scratch)  -> class base score.
+#  A2. A larger damaged region RELATIVE TO THE PHOTO suggests more extensive
+#      damage. This is a weak proxy: it depends on camera distance and angle,
+#      so it can only nudge the score, never decide it alone.
+#  A3. Safety-critical components (glass, lights) add a small increment.
+#  A4. Detection confidence describes how sure the MODEL is that damage is
+#      present - it says nothing about physical severity. Low confidence only
+#      raises a "verify manually" flag; it never changes the severity score.
+#  A5. Many separate damaged regions on one claim suggest a wider incident and
+#      can escalate the OVERALL claim severity (not the individual regions).
+# ---------------------------------------------------------------------------
+
+version: "1.0-demo"
+
+# A1: base score per damage class (0 - 5 scale)
+class_base_score:
+  Scratch: 1.0
+  Paint Damage: 1.0
+  Dent: 2.0
+  Crack: 2.5
+  Bumper Damage: 2.5
+  Broken Headlight: 3.0
+  Broken Glass: 3.5
+  Collision Damage: 4.0
+default_base_score: 2.0
+
+# Minimum severity floor for certain classes regardless of score.
+class_minimum_severity:
+  Broken Glass: MODERATE
+  Broken Headlight: MODERATE
+  Collision Damage: MODERATE
+
+# A2: relative area = bounding-box area / image area. Bands are checked in
+# order; the first band whose `max_ratio` is >= the ratio is used.
+area_bands:
+  - {max_ratio: 0.02, add: 0.0, label: "small (< 2% of image)"}
+  - {max_ratio: 0.08, add: 0.75, label: "medium (2-8% of image)"}
+  - {max_ratio: 0.20, add: 1.5, label: "large (8-20% of image)"}
+  - {max_ratio: 1.00, add: 2.25, label: "very large (> 20% of image)"}
+
+# A3: increments for safety-critical inferred components.
+component_increment:
+  Windshield: 0.5
+  Rear Windshield: 0.5
+  Headlight Assembly: 0.5
+  Tail Light Assembly: 0.3
+
+# Score thresholds: score < minor_max -> MINOR; score < moderate_max -> MODERATE;
+# otherwise SEVERE.
+thresholds:
+  minor_max: 2.5
+  moderate_max: 4.25
+
+# A4: below this model confidence a region is flagged for manual verification.
+low_confidence_threshold: 0.50
+
+# A5: overall-claim escalation based on the number of damaged regions.
+escalation:
+  minor_to_moderate_count: 3     # >= 3 regions, all MINOR            -> MODERATE
+  moderate_to_severe_count: 3    # >= 3 MODERATE regions, none SEVERE -> SEVERE

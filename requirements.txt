@@ -1,0 +1,20 @@
+# Install PyTorch FIRST from the official index that matches your GPU/driver:
+#   CUDA 12.6 (RTX 40-series):  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+#   CPU only:                   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+
+# YOLOv5 (YOLOv5u architecture) training & inference
+ultralytics>=8.3
+
+streamlit>=1.40
+opencv-python>=4.9
+numpy>=1.26
+pandas>=2.1
+pillow>=10.2
+plotly>=5.20
+reportlab>=4.1
+pyyaml>=6.0
+matplotlib>=3.8
+python-dotenv>=1.0
+pytest>=8.0

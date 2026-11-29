@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# Damage detection model configuration
+# ---------------------------------------------------------------------------
+# Place your TRAINED damage-detection weights at `weights` (default models/best.pt).
+# If the file is missing, the application runs in clearly-labelled DEMO MODE
+# and never presents simulated boxes as model predictions.
+#
+# IMPORTANT: Do NOT point `weights` at a COCO-pretrained checkpoint
+# (yolov5s.pt, yolov5su.pt, ...). Those models detect cars/people, not damage.
+# The detector refuses checkpoints whose class names look like COCO classes.
+# ---------------------------------------------------------------------------
+
+weights: models/best.pt
+
+# auto        -> try the `ultralytics` loader (YOLOv5u checkpoints trained with
+#                scripts/train.py), then fall back to the classic YOLOv5 repo.
+# ultralytics -> only the ultralytics loader.
+# yolov5_hub  -> classic github.com/ultralytics/yolov5 checkpoint via torch.hub.
+backend: auto
+
+# For backend=yolov5_hub: path to a LOCAL clone of the YOLOv5 repository.
+# Leave empty to let torch.hub fetch the repository code from GitHub once.
+yolov5_repo_dir: ""
+
+# auto | cpu | cuda | cuda:0 ...  (auto = CUDA when torch reports it, else CPU)
+device: auto
+half_precision: true          # FP16 on CUDA only
+image_size: 640               # network input size (pixels)
+confidence_threshold: 0.25    # detections below this are discarded
+iou_threshold: 0.45           # NMS IoU threshold
+max_detections: 50
+max_working_side: 1920        # uploaded images are downscaled to this for analysis
+
+# Set true to always use demo mode (e.g. presentations without weights).
+force_demo: false
+
+# Canonical damage classes. Order must match the class indices of your dataset.
+classes:
+  - Scratch
+  - Dent
+  - Crack
+  - Broken Headlight
+  - Broken Glass
+  - Bumper Damage
+  - Paint Damage
+  - Collision Damage
+
+# Map class names from third-party datasets/models onto the canonical classes.
+# Keys are compared case-insensitively with "_" and "-" treated as spaces.
+class_aliases:
+  scratches: Scratch
+  dents: Dent
+  cracks: Crack
+  lamp broken: Broken Headlight
+  broken lamp: Broken Headlight
+  headlight broken: Broken Headlight
+  broken headlamp: Broken Headlight
+  glass shatter: Broken Glass
+  shattered glass: Broken Glass
+  broken windshield: Broken Glass
+  bumper dent: Bumper Damage
+  bumper broken: Bumper Damage
+  paint chip: Paint Damage
+  paint peel: Paint Damage
+  severe damage: Collision Damage
+  collision: Collision Damage
+
+# BGR colours used when drawing bounding boxes.
+class_colors:
+  Scratch: [0, 165, 255]
+  Dent: [255, 128, 0]
+  Crack: [180, 0, 180]
+  Broken Headlight: [0, 215, 255]
+  Broken Glass: [255, 191, 0]
+  Bumper Damage: [60, 20, 220]
+  Paint Damage: [80, 200, 120]
+  Collision Damage: [0, 0, 200]
+  default: [120, 120, 120]

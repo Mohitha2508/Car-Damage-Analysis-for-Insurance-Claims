@@ -1,0 +1,23 @@
+# YOLO-format dataset configuration for vehicle damage detection.
+# Paths are relative to `path`. Each image `images/<split>/x.jpg` needs a label
+# file `labels/<split>/x.txt` with one line per object:
+#     <class_id> <x_center> <y_center> <width> <height>     (all normalised 0-1)
+# An image with no damage gets an EMPTY .txt file (a "background" image).
+#
+# This repository ships the structure only - NO images or labels. See
+# docs/DATASET.md for legally usable sources and preparation steps.
+
+path: .            # resolved relative to this file by scripts/train.py
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: Scratch
+  1: Dent
+  2: Crack
+  3: Broken Headlight
+  4: Broken Glass
+  5: Bumper Damage
+  6: Paint Damage
+  7: Collision Damage

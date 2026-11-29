@@ -1,0 +1,101 @@
+{
+  "2082bc562cc2e29c1399a30115fcdf5734696921199384ecc12486641af757fa": [
+    {
+      "class_name": "Scratch",
+      "bbox_norm": [
+        0.3203125,
+        0.5775,
+        0.6015625,
+        0.685
+      ]
+    },
+    {
+      "class_name": "Dent",
+      "bbox_norm": [
+        0.53515625,
+        0.64375,
+        0.65234375,
+        0.75375
+      ]
+    },
+    {
+      "class_name": "Paint Damage",
+      "bbox_norm": [
+        0.14453125,
+        0.55625,
+        0.25390625,
+        0.65625
+      ]
+    }
+  ],
+  "afe457c443a84ae4dd074c88ce2c855e99842d71df480814a6b56bc5c3fda12c": [
+    {
+      "class_name": "Broken Glass",
+      "bbox_norm": [
+        0.5078125,
+        0.395,
+        0.62890625,
+        0.53125
+      ]
+    },
+    {
+      "class_name": "Dent",
+      "bbox_norm": [
+        0.76171875,
+        0.55625,
+        0.85546875,
+        0.70625
+      ]
+    }
+  ],
+  "ca3d6fb8fc8bef132273a7e4e0fe1c55f3833f815558d305a2b25483b7b250d7": [
+    {
+      "class_name": "Broken Headlight",
+      "bbox_norm": [
+        0.64453125,
+        0.515,
+        0.76171875,
+        0.5975
+      ]
+    },
+    {
+      "class_name": "Bumper Damage",
+      "bbox_norm": [
+        0.23046875,
+        0.675,
+        0.44140625,
+        0.78375
+      ]
+    },
+    {
+      "class_name": "Crack",
+      "bbox_norm": [
+        0.3984375,
+        0.315,
+        0.4765625,
+        0.435
+      ]
+    }
+  ],
+  "dc6b774f6b6c4984ed9cd50a24c1ae5e2b589e3c148239c7005f6efa15a0ca57": [
+    {
+      "class_name": "Bumper Damage",
+      "bbox_norm": [
+        0.54296875,
+        0.675,
+        0.75390625,
+        0.78375
+      ]
+    },
+    {
+      "class_name": "Scratch",
+      "bbox_norm": [
+        0.25390625,
+        0.60625,
+        0.44140625,
+        0.675
+      ]
+    }
+  ],
+  "a81929fd8db8026eb87a95a8a38d525aaa9ab2427d39af2779aabdbdfbc88b63": []
+}
